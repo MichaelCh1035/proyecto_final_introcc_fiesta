@@ -16,8 +16,38 @@ def regla_1(mundo, caso, estado, decision):
     """Regla 1: (escriban aqui la regla en pocas palabras)."""
     return False
 
+def regla_2(mundo, caso, estado, decision):
+    """Regla 2: dos invitados pendientes tienen la misma silla como unica opcion."""
 
-REGLAS = [regla_1]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
+    estado_resultante=mundo.aplicar(caso,estado,decision)
+    invitados_pendientes=[]
+
+    for p in caso["invitados"]:
+        if p not in estado_resultante["silla"]:
+            invitados_pendientes.append(p)
+
+    sillas_disponibles=mundo.sillas_libres(caso,estado_resultante)
+    sillas_unicas=[]
+    for i in invitados_pendientes:
+        sillas_posibles=[]
+        for s in sillas_disponibles:
+            decision_prueba = (i, s)
+            nuevo = mundo.aplicar(caso, estado_resultante, decision_prueba)
+            falla = mundo.viola(caso, nuevo)
+
+            if falla == "":
+                sillas_posibles.append(s)
+               
+        if len(sillas_posibles) == 1:
+            silla_unica = sillas_posibles[0]
+            if silla_unica not in sillas_unicas:
+                sillas_unicas.append(silla_unica)
+            else:
+                return True
+
+    return False
+
+REGLAS = [regla_1, regla_2]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
 
 
 def descartada(mundo, caso, estado, decision):
