@@ -57,7 +57,29 @@ generacion 2 menos los que evita, y tantas podas como las de la ultima fila.
 
 ## 4. La tabla
 
-(Peguen aquí equipo/tabla.txt y escriban qué muestran los números.)
+nivel  generacion                   soluciones    pasos  tropiezos   deduce   poda
+1      Generación 1 · a ciegas               1      325        119        0      0
+1      Generación 2 · con hilo               1       59         50        0      0
+1      Generación 3 · detective              1       16         17        0     15
+2      Generación 1 · a ciegas               1     1956        719        0      0
+2      Generación 2 · con hilo               1      289        479        0      0
+2      Generación 3 · detective              1       44         44        0     62
+3      Generación 1 · a ciegas               1    13699       5039        0      0
+3      Generación 2 · con hilo               1      887       1354        0      0
+3      Generación 3 · detective              1       14         16        0     29
+4      Generación 1 · a ciegas               1   109600      40319        0      0
+4      Generación 2 · con hilo               1     2237       4563        0      0
+4      Generación 3 · detective              1      161        355        0    231
+
+En los cuatro niveles del mundo, la Generación 3 · detective conserva exactamente 1 solución igual que G1 y G2, demostrando que las reglas de poda son verdaderas y nunca descartan ramas con solución.
+
+En el Nivel 1, G3 baja de 59 pasos y 50 tropiezos (G2) a 16 pasos y 17 tropiezos mediante 15 podas.
+
+En el Nivel 2 (nivel de la película), G3 baja de 289 pasos y 479 tropiezos (G2) a 44 pasos y 44 tropiezos gracias a 62 podas.
+
+En el Nivel 3, G2 requería 887 pasos y 1354 tropiezos; con 29 podas de la Regla 1 se evitan 873 pasos y 1338 tropiezos, dejando apenas 14 pasos y 16 tropiezos. En este nivel particular la Regla 2 marca 0 podas porque la Regla 1 ya detecta y corta esas ramas imposibles en pasos anteriores antes de llegar al conflicto de silla única.
+
+En el Nivel 4, el impacto es aún mayor: pasa de 2237 pasos y 4563 tropiezos (G2) a 161 pasos y 355 tropiezos con 231 podas.
 
 ## 5. Lo que salió mal
 
