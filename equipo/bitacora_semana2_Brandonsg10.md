@@ -10,7 +10,7 @@
 ## 1. Trabajo realizado en la Semana 2
 Durante esta semana desarrollé el trazado y la representación completa del **árbol de búsqueda del Nivel 1 de *La Fiesta***:
 
-1. **Ejecución de la traza (`semanal/trazar.py`):** Corrí el trazador del Nivel 1 y obtuve el recorrido completo compuesto por **169 eventos**: 1 estado inicial (`{"silla": {}}`), **59 avances**, **50 rechazos (`X`)**, **58 retrocesos** y **1 solución** en el evento 46.
+1. **Ejecución de la traza (`semana2/trazar.py`):** Corrí `python semana2/trazar.py fiesta 1 g2` y obtuve el recorrido completo del Nivel 1. Partiendo del estado inicial (`{"silla": {}}`, la raíz, que no se cuenta como evento), la traza registra **169 eventos**: **59 avances**, **50 rechazos (`X`)**, **59 retrocesos** y **1 solución** en el evento 46 (59 + 50 + 59 + 1 = 169), con pila máxima 5.
 2. **Elaboración del árbol de búsqueda en 3 hojas:** Dibujé y organicé la totalidad de los 169 eventos en tres hojas separadas para mantener la claridad de todas las bifurcaciones:
    * `equipo/arbol_nivel1_hoja1.jpeg`: Estado inicial, Rama 1 (12 nodos, 11 X) y Rama 2 (13 nodos, 10 X, 1 Solución en el evento 46).
    * `equipo/arbol_nivel1_hoja2.jpeg`: Rama 3 completa (eventos 73 al 114: 15 nodos de avance, 12 X).
@@ -52,4 +52,4 @@ Al analizar los 169 eventos y construir las tres hojas comprendí tres reglas qu
 * `equipo/arbol_nivel1_hoja1.jpeg`
 * `equipo/arbol_nivel1_hoja2.jpeg`
 * `equipo/arbol_nivel1_hoja3.jpeg`
-* `equipo/bitacora_semana2_brandon.md`
+* `equipo/bitacora_semana2_Brandonsg10.md`
