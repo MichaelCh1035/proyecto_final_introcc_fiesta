@@ -20,7 +20,7 @@ Sí Benicio ya esta sentado en una silla, entonces no se le prueba a Clemencia n
 
 
 
-\## Uso de IA
+\## Uso de IA semana 2
 
 Usé IA para: que me explicara cómo funciona el algoritmo y qué significan las
 
@@ -28,5 +28,9 @@ líneas que aparecen en la traza: la 23 es cuando avanza, la 27 cuando tropieza
 
 y la 25 cuando retrocede.
 
-&#x20;
+
+
+\## Uso de IA semana 3
+
+validé las reglas con el probador y regeneré la tabla. Usé IA para entender qué hace cada comando y cómo leer los resultados. 
 
