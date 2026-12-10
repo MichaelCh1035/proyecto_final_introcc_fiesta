@@ -13,7 +13,32 @@
 
 
 def regla_1(mundo, caso, estado, decision):
-    """Regla 1: (escriban aqui la regla en pocas palabras)."""
+    """Regla 1: un invitado pendiente queda sin ninguna silla libre compatible."""
+    estado_resultante = mundo.aplicar(caso, estado, decision)
+
+    if mundo.viola(caso, estado_resultante) != "":
+        return False
+
+    invitados_pendientes = []
+    for p in caso["invitados"]:
+        if p not in estado_resultante["silla"]:
+            invitados_pendientes.append(p)
+
+    sillas_disponibles = mundo.sillas_libres(caso, estado_resultante)
+
+    for i in invitados_pendientes:
+        sillas_posibles = []
+
+        for s in sillas_disponibles:
+            decision_prueba = (i, s)
+            nuevo = mundo.aplicar(caso, estado_resultante, decision_prueba)
+
+            if mundo.viola(caso, nuevo) == "":
+                sillas_posibles.append(s)
+
+        if len(sillas_posibles) == 0:
+            return True
+
     return False
 
 def regla_2(mundo, caso, estado, decision):

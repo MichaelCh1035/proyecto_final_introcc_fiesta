@@ -45,6 +45,12 @@ Pendiente de registrar los tres números utilizados en el paso 3, la predicción
 | Que me ayudara a interpretar los resultados del probador. | Me explicó cómo calcular los pasos y tropiezos evitados por G3. | Ejecuté `correr.py tabla` y comprobé que los resultados coincidían con las predicciones del probador. |
 | Que me ayudara a documentar la segunda regla de poda. | Me ayudó a organizar la justificación, el código, las tablas y el análisis en Markdown. | Contrasté el documento con mi implementación y las capturas de ejecución. |
 
+| Que me ayudara a integrar la primera regla con la segunda. | Me orientó sobre la incorporación de `regla_1` en `g3_fiesta.py`, conservando `regla_2` y la lista `REGLAS`. | Revisé los cambios con `git diff` y ejecuté el probador con ambas reglas. |
+| Que me ayudara a interpretar los resultados conjuntos. | Me explicó que los efectos de las reglas no se suman directamente y calculó los valores esperados de G3. | Comparé las predicciones con la tabla obtenida en los cuatro niveles. |
+| Que me indicara cómo generar la tabla de resultados. | Inicialmente sugirió `--help`, pero ese argumento generó una película. Después de revisar `correr.py`, identificó el argumento `tabla`. | Ejecuté `python equipo/correr.py tabla` y comprobé que los resultados coincidían con el probador. |
+| Que me ayudara a identificar los archivos que debía conservar. | Me orientó sobre cómo restaurar el HTML generado durante la prueba sin modificar el código de las reglas. | Ejecuté `git restore` sobre la película y comprobé con `git status --short` que solo quedaba modificado `g3_fiesta.py` antes de actualizar la documentación. |
+| Que me ayudara a documentar la integración. | Me ayudó a organizar las nuevas secciones, las tablas comparativas y el análisis de los resultados, conservando el trabajo individual. | Revisé los resultados frente a las salidas de la terminal e incorporé las referencias a las nuevas capturas en el documento de actividades. |
+
 ### Validación experimental de la segunda regla
 
 Comandos ejecutados:
@@ -55,6 +61,19 @@ python equipo/correr.py tabla
 ```
 
 La segunda regla conservó una solución en cada uno de los cuatro niveles y permitió evitar 148 pasos y 183 tropiezos mediante 48 podas.
+
+### Validación experimental de ambas reglas
+
+Después de incorporar la primera regla desarrollada por Emily, se ejecutaron nuevamente los siguientes comandos:
+
+```powershell
+python semana3/probar_regla.py fiesta 1 2 3 4
+python equipo/correr.py tabla
+```
+
+La combinación de ambas reglas conservó una solución en cada nivel y realizó 337 podas. Respecto a G2, se evitaron 3237 pasos y 6014 tropiezos, lo que corresponde a reducciones del 93,23 % y del 93,30 %, respectivamente.
+
+Los resultados de G3 coincidieron con las predicciones del probador en los cuatro niveles. Esta comprobación corresponde a los casos evaluados y no constituye por sí sola una demostración general de la corrección de las reglas.
 
 ### Poda seleccionada de la película
 
@@ -72,3 +91,5 @@ su implementación y revisar los resultados.
 Las explicaciones y recomendaciones se contrastaron con el código proporcionado por el profesor, las trazas del agente y las pruebas ejecutadas durante el proyecto.
 
 La implementación de la segunda regla se realizó progresivamente, comprendiendo cada instrucción y corrigiendo los errores identificados durante su construcción.
+
+Durante la integración, la inteligencia artificial también sirvió de apoyo para interpretar las pruebas conjuntas, revisar los cambios del repositorio y organizar la documentación. Las recomendaciones se verificaron mediante la ejecución de los programas y la revisión de sus resultados.

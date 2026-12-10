@@ -169,8 +169,98 @@ En total, respecto a G2, la segunda regla permitió reducir 148 pasos y 183 trop
 
 Estos resultados coinciden con las predicciones del probador y corresponden exclusivamente al efecto de la segunda regla.
 
-## 6. Conclusión
+## 6. Integración de las reglas de poda
+
+Después de revisar la entrega de Emily y fusionar el PR #14, se actualizó la rama `michael` y se incorporó la implementación de `regla_1` en `equipo/g3_fiesta.py`, conservando la segunda regla desarrollada anteriormente.
+
+La primera regla detecta si, después de tomar una decisión, algún invitado pendiente queda sin ninguna silla libre compatible. La segunda regla detecta si dos invitados pendientes tienen la misma silla como única opción.
+
+Ambas reglas quedaron disponibles en la lista:
+
+```python
+REGLAS = [regla_1, regla_2]
+```
+
+Las reglas se complementan: la primera identifica invitados sin opciones y la segunda identifica conflictos entre invitados que todavía tienen una opción.
+
+## 7. Validación conjunta de las reglas
+
+Se ejecutó nuevamente el probador:
+
+```powershell
+python semana3/probar_regla.py fiesta 1 2 3 4
+```
+
+![Resultados del probador de ambas reglas](imagenes/semana3_probador_integracion.png)
+### 7.1. Resultados del probador
+
+| Nivel | Regla | Podas | Pasos evitados | Tropiezos evitados | Veredicto |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1 | Regla 1 | 15 | 43 | 33 | Bien |
+| 1 | Regla 2 | 0 | 0 | 0 | No se usó |
+| 1 | Ambas | 15 | 43 | 33 | Bien |
+| 2 | Regla 1 | 62 | 238 | 424 | Bien |
+| 2 | Regla 2 | 13 | 26 | 45 | Bien |
+| 2 | Ambas | 62 | 245 | 435 | Bien |
+| 3 | Regla 1 | 29 | 873 | 1338 | Bien |
+| 3 | Regla 2 | 0 | 0 | 0 | No se usó |
+| 3 | Ambas | 29 | 873 | 1338 | Bien |
+| 4 | Regla 1 | 231 | 2041 | 4139 | Bien |
+| 4 | Regla 2 | 35 | 122 | 138 | Bien |
+| 4 | Ambas | 231 | 2076 | 4208 | Bien |
+
+### 7.2. Análisis de los resultados
+
+El probador confirmó que ninguna regla descartó una solución en los niveles evaluados.
+
+Al utilizar ambas reglas, se realizaron 337 podas y se evitaron 3237 pasos y 6014 tropiezos respecto a la generación 2.
+
+Los resultados conjuntos no corresponden a la suma de los resultados individuales, debido a que las reglas pueden evitar la exploración de ramas que contienen situaciones detectadas por la otra regla.
+
+En los niveles 2 y 4, la combinación permitió evitar más pasos y tropiezos que la primera regla por separado. En los niveles 1 y 3, la segunda regla no se utilizó y los resultados conjuntos coincidieron con los de la primera regla.
+
+## 8. Comparación de las generaciones después de la integración
+
+Para comprobar los resultados obtenidos con el probador, se ejecutó:
+
+```powershell
+python equipo/correr.py tabla
+```
+
+![Tabla comparativa después de la integración](imagenes/semana3_tabla_integracion.png)
+
+| Nivel | Generación | Soluciones | Pasos | Tropiezos | Podas |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | G1 | 1 | 325 | 119 | 0 |
+| 1 | G2 | 1 | 59 | 50 | 0 |
+| 1 | G3 | 1 | 16 | 17 | 15 |
+| 2 | G1 | 1 | 1956 | 719 | 0 |
+| 2 | G2 | 1 | 289 | 479 | 0 |
+| 2 | G3 | 1 | 44 | 44 | 62 |
+| 3 | G1 | 1 | 13699 | 5039 | 0 |
+| 3 | G2 | 1 | 887 | 1354 | 0 |
+| 3 | G3 | 1 | 14 | 16 | 29 |
+| 4 | G1 | 1 | 109600 | 40319 | 0 |
+| 4 | G2 | 1 | 2237 | 4563 | 0 |
+| 4 | G3 | 1 | 161 | 355 | 231 |
+
+No se registraron deducciones en ninguna de las tres generaciones.
+
+### 8.1. Análisis de los resultados
+
+Los pasos, tropiezos y podas de la generación 3 coincidieron con los valores esperados del probador en los cuatro niveles.
+
+| Indicador | G2 | G3 | Reducción |
+| --- | ---: | ---: | ---: |
+| Pasos | 3472 | 235 | 93,23 % |
+| Tropiezos | 6446 | 432 | 93,30 % |
+
+En todos los niveles se conservó una solución. La incorporación de ambas reglas permitió reducir considerablemente la exploración de ramas sin solución.
+
+## 9. Conclusión
 
 La segunda regla permite detectar anticipadamente distribuciones parciales que no pueden conducir a una solución debido a que dos invitados dependen de una misma silla.
 
-Su implementación y las pruebas realizadas muestran que es posible reducir la exploración de ramas sin solución, conservando las soluciones encontradas por la generación 2.
+Su integración con la primera regla permite detectar tanto invitados sin sillas compatibles como conflictos por una única silla disponible.
+
+Las pruebas individuales y conjuntas muestran que es posible reducir la exploración de ramas sin solución, conservando las soluciones encontradas por la generación 2 en los cuatro niveles evaluados. Los resultados conjuntos coinciden con las predicciones del probador.
