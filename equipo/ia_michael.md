@@ -44,7 +44,6 @@ Pendiente de registrar los tres números utilizados en el paso 3, la predicción
 | Que me ayudara a identificar la silla que debía guardar. | Me explicó que la variable `s` conservaba el último valor recorrido y que debía utilizar `sillas_posibles[0]`. | Corregí la selección de la silla y ejecuté las pruebas de la segunda regla. |
 | Que me ayudara a interpretar los resultados del probador. | Me explicó cómo calcular los pasos y tropiezos evitados por G3. | Ejecuté `correr.py tabla` y comprobé que los resultados coincidían con las predicciones del probador. |
 | Que me ayudara a documentar la segunda regla de poda. | Me ayudó a organizar la justificación, el código, las tablas y el análisis en Markdown. | Contrasté el documento con mi implementación y las capturas de ejecución. |
-
 | Que me ayudara a integrar la primera regla con la segunda. | Me orientó sobre la incorporación de `regla_1` en `g3_fiesta.py`, conservando `regla_2` y la lista `REGLAS`. | Revisé los cambios con `git diff` y ejecuté el probador con ambas reglas. |
 | Que me ayudara a interpretar los resultados conjuntos. | Me explicó que los efectos de las reglas no se suman directamente y calculó los valores esperados de G3. | Comparé las predicciones con la tabla obtenida en los cuatro niveles. |
 | Que me indicara cómo generar la tabla de resultados. | Inicialmente sugirió `--help`, pero ese argumento generó una película. Después de revisar `correr.py`, identificó el argumento `tabla`. | Ejecuté `python equipo/correr.py tabla` y comprobé que los resultados coincidían con el probador. |
@@ -77,11 +76,46 @@ Los resultados de G3 coincidieron con las predicciones del probador en los cuatr
 
 ### Poda seleccionada de la película
 
-Pendiente de seleccionar un evento de poda de la película, identificar la regla que lo produjo y justificar por qué la decisión descartada no conducía a una solución.
+Seleccioné el evento 49 de la generación 3 del nivel 2. En la traza obtenida con `python semana2/trazar.py fiesta 2 g3` aparece una poda de la segunda regla. Esta regla detecta que, después de simular una decisión válida, dos invitados pendientes tienen la misma silla libre como única opción compatible. Como una silla solo admite a una persona y las asignaciones de la rama se conservan, no es posible completar la distribución. Por eso se descarta la rama antes de avanzar. La traza confirma la regla aplicada, aunque no identifica directamente los dos invitados ni la silla concreta.
+
+La evidencia de este evento se encuentra en `imagenes/semana4_traza_regla2.png`.
+
+### Experimento de la regla falsa
+
+Pendiente de comprobar y registrar la ejecución del experimento del paso 8. No se da por realizado sin su evidencia.
 
 ## Semanas 4 y 5 — Guion, película e informe final
 
-Pendiente de completar conforme se desarrollen las actividades.
+| Qué le pedí | Qué me respondió | Cómo comprobé que era correcto |
+| --- | --- | --- |
+| Que me ayudara a organizar las responsabilidades de la última etapa. | Propuso dividir el trabajo entre el guion y la película, por una parte, y el informe y la validación, por otra. | Revisé la distribución de tareas y las guías del profesor antes de organizar el trabajo del equipo. |
+| Que me orientara en la actualización de mi rama antes de empezar el guion. | Me explicó cómo interpretar la diferencia `0 3` entre mi rama y `origin/semana3` y cómo actualizarla mediante `git merge --ff-only`. | Revisé la salida de `git fetch origin`, el conteo de commits y el estado limpio de mi rama antes de ejecutar las herramientas de la semana 4. |
+| Que me indicara cómo identificar los momentos de la película. | Me indicó utilizar `python semana4/momentos.py fiesta` para obtener los números reales de los eventos de las tres generaciones. | Ejecuté el programa y registré los avances, tropiezos, retrocesos, podas y soluciones que mostró para el nivel 2. |
+| Que me ayudara a analizar la traza de G3. | Me explicó la relación entre los 195 eventos, los avances, tropiezos, retrocesos, podas y la solución. | Ejecuté `python semana2/trazar.py fiesta 2 g3` y comprobé que los 44 avances, 44 tropiezos, 44 retrocesos, 62 podas y una solución suman 195 eventos. |
+| Que me ayudara a localizar la segunda regla de poda dentro de la ejecución conjunta. | Identificó los eventos 49, 53, 76, 124, 126, 155 y 191 y explicó por qué las podas individuales no se suman directamente. | Revisé la traza y comprobé que siete eventos corresponden a la segunda regla y que las otras 55 podas corresponden a la primera. |
+| Que me ayudara a comparar las generaciones y seleccionar los momentos del guion. | Propuso diez intervenciones distribuidas en tres capítulos, utilizando eventos reales y evitando eventos de G1 que no aparecen en la película. | Contrasté los números de los eventos con `momentos.py` y la traza de G3. Comprobé que G1 muestra 1300 de sus 4632 eventos y que G2 y G3 encuentran la misma solución en los eventos 368 y 86, respectivamente. |
+| Que me ayudara a redactar e implementar el guion del narrador. | Propuso las diez frases en segunda persona y el código de `guion.py`, conservando `NIVEL = 2` y la estructura de tuplas del profesor. | Guardé el código, ejecuté `python semana4/revisar_guion.py fiesta` y comprobé que reconocía las diez intervenciones sin advertencias `OJO`. Revisé también la modificación con `git diff -- equipo/guion.py`. |
+| Que me explicara por qué el revisor encontraba tres audios antes de que Emily generara las voces. | Me indicó que el programa comprueba la existencia de archivos con nombres coincidentes, pero no verifica el contenido de los audios. Señaló que podrían ser voces anteriores de la cueva. | Revisé la salida del revisor: tres archivos de inicio aparecían como existentes y siete como faltantes. El contenido de esos tres audios todavía no se ha comprobado; se deberán reemplazar con la narración definitiva. |
+| Que me indicara los comandos para obtener las evidencias de los eventos 49 y 86. | Me propuso filtrar la traza con `Select-String` y mostrar ocho eventos anteriores y posteriores a cada coincidencia. | Guardé las cuatro capturas de las ejecuciones y comprobé sus nombres con `Get-ChildItem equipo/imagenes/semana4* -Name`. |
+| Que me ayudara a documentar las actividades de las semanas 4 y 5. | Organizó los comandos, resultados, selección del guion, validación y referencias relativas a las imágenes en un documento Markdown. | Revisé el documento `actividades_semana4y5_michael.md` y confirmé los nombres de las evidencias guardadas en la carpeta `imagenes`. |
+
+### Validación del guion
+
+Comandos ejecutados:
+
+```powershell
+python semana4/momentos.py fiesta
+python semana2/trazar.py fiesta 2 g3
+python semana4/revisar_guion.py fiesta
+```
+
+El guion contiene diez intervenciones: tres para G1, tres para G2 y cuatro para G3. Los eventos seleccionados existen y el revisor no mostró advertencias. Las dos reglas de poda se explican en los eventos 2 y 49 de G3, respectivamente. La validación del guion escrito no equivale a la validación de la narración sonora: los audios definitivos y la reproducción de la película todavía están pendientes.
+
+Las evidencias se encuentran en `imagenes/semana4_momentos.png`, `imagenes/semana4_traza_regla2.png`, `imagenes/semana4_traza_solucion.png` e `imagenes/semana4_validacion_guion.png`.
+
+### Actividades pendientes de cierre
+
+Queda pendiente publicar e integrar el guion y sus evidencias, entregarlo a Emily, comprobar los audios y la película definitiva, revisar la entrega consolidada y participar en el ensayo de sustentación. Estos registros se completarán cuando se realicen las actividades.
 
 ## Reflexión sobre el uso de inteligencia artificial
 
@@ -93,3 +127,5 @@ Las explicaciones y recomendaciones se contrastaron con el código proporcionado
 La implementación de la segunda regla se realizó progresivamente, comprendiendo cada instrucción y corrigiendo los errores identificados durante su construcción.
 
 Durante la integración, la inteligencia artificial también sirvió de apoyo para interpretar las pruebas conjuntas, revisar los cambios del repositorio y organizar la documentación. Las recomendaciones se verificaron mediante la ejecución de los programas y la revisión de sus resultados.
+
+En las semanas 4 y 5 utilicé la IA para interpretar los eventos de la búsqueda, comparar las generaciones y elaborar el guion. Las frases propuestas se verificaron con las trazas y el revisor del profesor, en lugar de asumir que los números de los eventos eran correctos. También distinguí entre la comprobación automática de la existencia de audios y la revisión de su contenido, que todavía está pendiente.
