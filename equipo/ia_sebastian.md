@@ -14,23 +14,21 @@ Fallé en el evento 13 porque: pensé que Clemencia solo buscaba silla y avanzab
 
 
 
-\## Regla (generación 3)
-
-Sí Benicio ya esta sentado en una silla, entonces no se le prueba a Clemencia ninguna silla pegada a la suya.
+\## Registro de uso de IA
 
 
 
-\## Uso de IA semana 2
+| Qué le pedí | Qué me respondió | Cómo comprobé que era correcto |
 
-Usé IA para: que me explicara cómo funciona el algoritmo y qué significan las
+|---|---|---|
 
-líneas que aparecen en la traza: la 23 es cuando avanza, la 27 cuando tropieza
+| Qué significan las líneas 23, 25 y 27 de la traza | Son las únicas con bit.registrar: avanza, retrocede y tropieza | Corrí python semana2/leer.py g2 y las encontré en el código |
 
-y la 25 cuando retrocede.
+| Cómo predecir el evento 9 | Después de retroceder el agente vuelve al ciclo y prueba la siguiente opción | Corrí trazar.py fiesta 1 g2 9 y acerté |
 
+| Cómo leer probar\_regla.py | Lo que sale abajo es lo que se ahorra y se resta a G2 | Mis restas coincidieron con tabla.txt en los 4 niveles |
 
+| Por qué las reglas juntas no suman | Se solapan: lo que corta una ya lo cortaba la otra | En el nivel 2, 238 + 26 no da 245 y el probador sí dice 245 |
 
-\## Uso de IA semana 3
-
-validé las reglas con el probador y regeneré la tabla. Usé IA para entender qué hace cada comando y cómo leer los resultados. 
+| Qué significaba el error "Could not resolve host" | No había internet; el commit seguía guardado | Repetí el push con internet y subió |
 
