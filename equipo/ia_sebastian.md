@@ -1,6 +1,6 @@
 Bitácora Semana 2 - Sebastián
 
-\## Predicciones
+## Predicciones
 
 1. Evento 9: predije Dámaso prueba otra silla y avanza (línea 23). Real: avanza Dámaso en la primera silla del lado de la puerta (línea 23). Acerté.
 2. Evento 13: predije Clemencia como fue la primera le busca silla y avanza (línea 23). Real: tropieza Benicio y Clemencia quedaron juntos y se pelean (línea 27). Fallé.
@@ -8,11 +8,11 @@ Bitácora Semana 2 - Sebastián
 
 
 
-\## Predicción fallida
+## Predicción fallida
 
 Fallé en el evento 13 porque: pensé que Clemencia solo buscaba silla y avanzaba, y no tuve en cuenta que no puede quedar al lado de Benicio.
 
-\## Registro de uso de IA
+## Registro de uso de IA
 
 | Qué le pedí                                       | Qué me respondió                                                             | Cómo comprobé que era correcto                              |
 | ------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------- |
