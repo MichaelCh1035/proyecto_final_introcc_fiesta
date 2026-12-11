@@ -32,7 +32,7 @@ GUION = [
     (2, 5,
      "Detectaste nuevamente el conflicto entre Damaso y Eulalia, pero "
      "esta vez sin completar la mesa. Rechazar temprano evita explorar "
-     "todas las continuaciones de esa decisian."),
+     "todas las continuaciones de esa decision."),
 
     (2, 368,
      "Encontraste una distribucion valida. Todos tienen asiento y se "
