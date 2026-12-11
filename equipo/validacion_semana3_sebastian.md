@@ -10,9 +10,9 @@ Reglas
 
 Regla 1: bien. 15 podas, evitan 43 pasos y 33 tropiezos.
 
-Regia 2:   
+Regia 2: sin efecto (0 podas), no se usó este nivel.
 
-Reglas juntas: bien. 15 podas, evitan 43 pasos y 33 tropiezos. 
+Reglas juntas: bien. 15 podas, evitan 43 pasos y 33 tropiezos.
 
 Estimación: 59 - 43 = 16 pasos y 50 - 33 = 17 tropiezos.
 
