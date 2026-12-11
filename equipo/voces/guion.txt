@@ -1,32 +1,32 @@
 Guion del narrador. Guarden cada audio en esta carpeta con el nombre indicado (.mp3).
 
 g1_e000.mp3
-    Hola, Pixie. No sabes nada de esta cueva, así que camina. Ya veremos qué pasa cuando se te apague el farol.
+    Bienvenido a la fiesta. Tu mision es sentar a los seis invitados respetando sus peticiones y evitando peleas. Por ahora, comprobaras las restricciones al terminar.
 
-g1_e013.mp3
-    Primer pozo, Pixie. No lo viste venir. Y lo peor: tampoco lo vas a recordar.
+g1_e007.mp3
+    Has sentado a todos, pero Damaso y Eulalia quedaron juntos y se pelean. Descubriste demasiado tarde que esta distribucion no sirve. Tendras que retroceder.
+
+g1_e1300.mp3
+    Tu busqueda genera cuatro mil seiscientos treinta y dos eventos. Aqui solo vemos los primeros mil trescientos. Necesitas descubrir los errores mucho antes.
 
 g2_e000.mp3
-    Segunda generación. Ahora preguntas después de cada paso, y si algo falla te devuelves por el hilo.
+    Ahora tienes un hilo. Comprueba las restricciones despues de cada decision y, cuando una opcion falle, vuelve atras para explorar otra posibilidad.
 
-g2_e006.mp3
-    Te caíste igual. Pero bien: seguiste el hilo, volviste a donde estabas y probaste otro camino.
+g2_e005.mp3
+    Detectaste nuevamente el conflicto entre Damaso y Eulalia, pero esta vez sin completar la mesa. Rechazar temprano evita explorar todas las continuaciones de esa decision.
 
-g2_e014.mp3
-    Pixie... ¿otra vez? Tienes hilo, pero no tienes memoria.
+g2_e368.mp3
+    Encontraste una distribucion valida. Todos tienen asiento y se respetan las peticiones. Tu hilo te permite continuar explorando para comprobar si existen otras soluciones.
 
 g3_e000.mp3
-    Tercera generación. Ahora llevas una libreta: lo que aprendas de la cueva ya no se te olvida.
+    Ahora eres un detective. Ademas de comprobar las restricciones, puedes anticipar si una decision dejara una rama sin solucion. Para eso tienes dos reglas de poda.
 
-g3_e006.mp3
-    Una caída. Anótala, Pixie: ese pozo no lo vuelves a pisar.
+g3_e002.mp3
+    Antes de avanzar, descubriste que esta decision dejaria a un invitado sin ninguna silla compatible. Puedes descartar toda la rama porque nunca conseguiras sentarlos a todos.
 
-g3_e012.mp3
-    ¿Sientes la brisa? Solo te queda una casilla vecina sin revisar. El pozo tiene que estar ahí.
+g3_e049.mp3
+    Detectaste que dos invitados pendientes necesitan la misma silla como unica opcion. Como no pueden compartirla, sabes que esta rama no tiene solucion y puedes podarla.
 
-g3_e014.mp3
-    Eso. No diste el paso, y lo supiste sin caer.
-
-g3_e026.mp3
-    Doce pasos, justo el aceite que tenías. Muy bien, Pixie. Ahora sigue buscando, por si hay otro camino.
+g3_e086.mp3
+    Encontraste la misma solucion en el evento ochenta y seis, mientras que antes necesitaste trescientos sesenta y ocho. Tus reglas permiten evitar mucha exploracion innecesaria.
 
