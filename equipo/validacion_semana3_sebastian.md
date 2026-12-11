@@ -1,8 +1,8 @@
-Validación semana 3 - Sebastian
+\## Validación semana 3 - Sebastian
 
 
 
-Nivel 1
+\## Nivel 1
 
 Referencia: G2 da 59 pasos y 50 tropiezos.
 
@@ -24,7 +24,7 @@ Conclusión: G3 tropieza menos que G2 (17 contra 50) y las tres generaciones hal
 
 
 
-N**ivel 2**
+\## N**ivel 2**
 
 Referencia: G2 da 289 pasos y 479 tropiezos.
 
@@ -44,7 +44,7 @@ Conclusión: G3 tropieza mucho menos que G2 (44 contra 479) y las tres generacio
 
 
 
-Nivel 3
+\## Nivel 3
 
 Referencia: G2 da 887 pasos y 1354 tropiezos.
 
@@ -64,7 +64,7 @@ Conclusión: G3 tropieza mucho menos que G2 (menos de 1354) y las tres generacio
 
 
 
-N**ivel 4**
+\## N**ivel 4**
 
 Referencia: G2 da 2237 pasos y 4563 tropiezos.
 
